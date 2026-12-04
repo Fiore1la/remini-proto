@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClinicalSim — Reminiscence Therapy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div class="topnav">
+  <div class="topnav-brand">
+    <div class="topnav-brand-icon">CS</div>
+    <span class="topnav-brand-name">Clinical<span>Sim</span></span>
+  </div>
+  <div class="topnav-context">
+    <span class="topnav-course-name">Nursing Foundations</span>
+    <span class="topnav-course-sep">›</span>
+    <span class="topnav-module-name" id="nav-context">Module 1 — Reminiscence Therapy</span>
+  </div>
+  <div class="topnav-right">
+    <button class="topnav-link">Help Center</button>
+    <button class="topnav-link">Training &amp; Support</button>
+    <div class="topnav-user">NS</div>
+  </div>
+</div>
+
+<div class="shell">
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-section-label">Navigation</div>
+    <button class="sidebar-item active" id="nav-overview" onclick="showContent()">
+      <div class="sidebar-tile tile-overview">M1</div>
+      Module overview
+    </button>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section-label">Patient personas</div>
+    <button class="sidebar-item persona" id="nav-early" onclick="openPractice('early')">
+      <div class="sidebar-tile tile-early">ES</div>
+      <span class="persona-text"><span class="persona-name">Early-stage older adult</span><span class="persona-desc">Aware of diagnosis · mostly fluent</span></span>
+    </button>
+    <button class="sidebar-item persona" id="nav-moderate" onclick="openPractice('moderate')">
+      <div class="sidebar-tile tile-moderate">MS</div>
+      <span class="persona-text"><span class="persona-name">Moderate-stage older adult</span><span class="persona-desc">Inconsistent recall · long-term memories</span></span>
+    </button>
+    <button class="sidebar-item persona" id="nav-late" onclick="openPractice('late')">
+      <div class="sidebar-tile tile-late">LS</div>
+      <span class="persona-text"><span class="persona-name">Late-stage older adult</span><span class="persona-desc">Limited speech · presence-based</span></span>
+    </button>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section-label">Your work</div>
+    <button class="sidebar-item" id="nav-saved" onclick="showSaved()">
+      <div class="sidebar-tile tile-saved">SV</div>
+      Saved sessions
+      <span class="count-badge" id="saved-count-side"></span>
+    </button>
+  </nav>
+
+  <div class="main">
+
+    <!-- CONTENT HEADER (shown for overview only) -->
+    <div id="content-header-wrap">
+      <div class="content-header" id="content-header">
+        <div class="content-header-title" id="content-header-title">Fundamentals — Reminiscence Therapy</div>
+        <div class="tab-bar">
+          <button class="tab-item active" onclick="showContent()">Module overview</button>
+          <button class="tab-item" onclick="openPractice('early')">Early stage</button>
+          <button class="tab-item" onclick="openPractice('moderate')">Moderate stage</button>
+          <button class="tab-item" onclick="openPractice('late')">Late stage</button>
+          <button class="tab-item" onclick="showSaved()">Saved sessions<span class="count-badge" id="saved-count"></span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT VIEW -->
+    <div class="content-view" id="content-view">
+      <p class="page-desc">Learn how communication shifts across the progression of dementia and practice adapting your approach to meet older adults where they are.</p>
+
+      <div class="info-bar">
+        <span style="font-size:15px;flex-shrink:0;margin-top:1px">ℹ</span>
+        <div><strong>About these practice sessions.</strong> Conversations use a generalised patient voice — no name, no diagnosis label, no cultural identity. Your first few responses are guided, then the session opens for your own responses, with inline feedback on each one.</div>
+      </div>
+
+      <!-- Unit rows — CP+ style -->
+      <div class="unit-list">
+
+        <div class="unit-row" onclick="toggleUnit('early-body', this)">
+          <div class="unit-chevron"></div>
+          <div class="unit-label">Early stage — Awareness and identity</div>
+          <div class="unit-meta">3 guided turns</div>
+        </div>
+        <div class="unit-body" id="early-body">
+          <p>The patient is largely aware of their diagnosis and may feel anxious, frustrated, or embarrassed about memory changes. Conversation is mostly fluent — they may lose a word, self-correct, and notice condescension.</p>
+          <p class="unit-body-key"><strong>Key skill:</strong> Open, identity-affirming questions. Avoiding over-reassurance. Giving space for self-correction.</p>
+          <ul class="unit-bullets bullets-early">
+            <li>Ask open, inviting questions — not tests of memory</li>
+            <li>Allow self-correction without rushing to fill the gap</li>
+            <li>Avoid "You're doing so well!" — it can feel dismissive</li>
+          </ul>
+          <button class="begin-btn early" onclick="openPractice('early')">Begin practice →</button>
+        </div>
+
+        <div class="unit-row" onclick="toggleUnit('moderate-body', this)">
+          <div class="unit-chevron"></div>
+          <div class="unit-label">Moderate stage — Memory gaps and emotional anchors</div>
+          <div class="unit-meta">3 guided turns</div>
+        </div>
+        <div class="unit-body" id="moderate-body">
+          <p>Short-term memory is significantly impaired. The patient may not retain who you are mid-conversation. Long-term autobiographical memories are often still vivid and remain powerful anchors for connection.</p>
+          <p class="unit-body-key"><strong>Key skill:</strong> Entering the patient's reality. Not correcting. Using sensory and emotional invitations.</p>
+          <ul class="unit-bullets bullets-moderate">
+            <li>Introduce yourself without making it feel like a test</li>
+            <li>Do not correct factual errors — enter their reality</li>
+            <li>Repetition is not failure — stay with the story</li>
+          </ul>
+          <button class="begin-btn moderate" onclick="openPractice('moderate')">Begin practice →</button>
+        </div>
+
+        <div class="unit-row" onclick="toggleUnit('late-body', this)">
+          <div class="unit-chevron"></div>
+          <div class="unit-label">Late stage — Presence over language</div>
+          <div class="unit-meta">3 guided turns</div>
+        </div>
+        <div class="unit-body" id="late-body">
+          <p>Verbal communication is severely limited. The patient may use single words, fragments, or silence. Emotional responsiveness often persists — tone, rhythm, and calm presence matter more than content.</p>
+          <p class="unit-body-key"><strong>Key skill:</strong> Communicating through presence. Tolerating silence. Recognising non-verbal responses.</p>
+          <ul class="unit-bullets bullets-late">
+            <li>Short, calm sentences — tone matters more than meaning</li>
+            <li>Do not demand verbal responses</li>
+            <li>Silence is not failure — remain present</li>
+          </ul>
+          <button class="begin-btn late" onclick="openPractice('late')">Begin practice →</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SAVED VIEW -->
+    <div class="content-view hidden" id="saved-view">
+      <p class="page-desc">Pick up a practice conversation where you left off. Sessions are saved in this browser only, so clearing your browsing data removes them.</p>
+      <div id="saved-list"></div>
+    </div>
+
+    <!-- PRACTICE VIEW -->
+    <div class="practice-view hidden" id="practice-view">
+      <div class="chat-col">
+        <div class="prac-header">
+          <div class="prac-header-info">
+            <h2 id="prac-title">Practice session</h2>
+            <p id="prac-sub">Guided conversation</p>
+          </div>
+          <span class="stage-pill" id="prac-pill"></span>
+        </div>
+        <div class="ai-banner" id="ai-banner"></div>
+        <div class="scenario-strip" id="scenario-strip"></div>
+        <div class="messages" id="messages"></div>
+        <div class="input-row hidden" id="input-row">
+          <textarea id="userInput" rows="1" placeholder="Type your response…" oninput="autoResize(this)" onkeydown="handleKey(event)"></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendFreeText()">Send</button>
+        </div>
+        <div class="chat-footer">
+          <button class="restart-btn" onclick="restartSession()">↺ Restart</button>
+          <button class="save-btn" id="save-btn" onclick="saveSession()">Save session</button>
+          <span class="save-status" id="save-status" role="status" aria-live="polite"></span>
+          <span class="footer-note">Generalised patient voice · never enter real patient information</span>
+        </div>
+      </div>
+      <div class="ref-panel">
+        <div class="ref-panel-header">
+          <h3>Clinical reference</h3>
+        </div>
+        <div class="ref-panel-body" id="ref-panel-body"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="/shared.js"></script>
+<script src="/ai.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
