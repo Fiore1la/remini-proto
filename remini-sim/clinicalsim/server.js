@@ -315,7 +315,7 @@ function createServer(overrides) {
     });
   }
 
-    const handler = async (req, res) => {
+  const handler = async (req, res) => {
     const started = Date.now();
     const pathname = (req.url || '/').split('?')[0];
     try {
@@ -340,46 +340,13 @@ function createServer(overrides) {
   return server;
 }
 
-
-
-
+const app = createServer();
 
 if (require.main === module) {
-  const server = createServer();
-  const cfg = server.config;
-  server.listen(cfg.port, () => {
-    console.log('ClinicalSim listening on http://localhost:' + cfg.port);
-    if (!cfg.apiKey) console.warn('WARNING: ANTHROPIC_API_KEY is not set — the app will load, but AI replies will fail with "unavailable".');
-    console.log('Models: patient=' + cfg.patientModel + ' feedback=' + cfg.feedbackModel +
-      ' | limits: ' + cfg.perMinute + '/min per IP, ' + cfg.dailyCap + '/day total');
-    const L = server.tracker.limits;
-    console.log('Usage caps: ' + L.globalTokens + ' tokens / $' + L.globalCostUsd + ' global, ' + L.userTokens + ' tokens per user, data in ' + cfg.dataDir);
-    if (!cfg.adminToken || cfg.adminToken.length < 16) console.warn('Admin API disabled (set ADMIN_TOKEN, 16+ chars, to enable). Limits can still be edited in ' + cfg.dataDir + '/limits.json.');
-  });
-} else {
-  // Vercel invokes this file as an imported module and expects an http.Server or (req, res) handler
-  const server = createServer();
-  server.createServer = createServer;
-  server.defaultConfig = defaultConfig;
-  server.callClaude = callClaude;
-  server.extractJson = extractJson;
-
-if (require.main === module) {
-  const server = createServer();
-  const cfg = server.config;
-  server.listen(cfg.port, () => {
+  const cfg = app.config;
+  app.listen(cfg.port, () => {
     console.log('ClinicalSim listening on http://localhost:' + cfg.port);
   });
-} else {
-  const server = createServer();
-  const app = server.handler;
-  app.createServer = createServer;
-  app.defaultConfig = defaultConfig;
-  app.callClaude = callClaude;
-  app.extractJson = extractJson;
-  module.exports = app;
 }
 
-
-
-}
+module.exports = app.handler;
