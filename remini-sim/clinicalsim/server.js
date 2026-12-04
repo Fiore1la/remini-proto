@@ -315,7 +315,7 @@ function createServer(overrides) {
     });
   }
 
-  const server = http.createServer(async (req, res) => {
+    const handler = async (req, res) => {
     const started = Date.now();
     const pathname = (req.url || '/').split('?')[0];
     try {
@@ -331,11 +331,18 @@ function createServer(overrides) {
         console.log(JSON.stringify({ t: new Date().toISOString(), path: pathname, status: res.statusCode, ms: Date.now() - started }));
       }
     }
-  });
+  };
+
+  const server = http.createServer(handler);
+  server.handler = handler;
   server.config = cfg;
   server.tracker = tracker;
   return server;
 }
+
+
+
+
 
 if (require.main === module) {
   const server = createServer();
@@ -356,5 +363,23 @@ if (require.main === module) {
   server.defaultConfig = defaultConfig;
   server.callClaude = callClaude;
   server.extractJson = extractJson;
-  module.exports = server;
+
+if (require.main === module) {
+  const server = createServer();
+  const cfg = server.config;
+  server.listen(cfg.port, () => {
+    console.log('ClinicalSim listening on http://localhost:' + cfg.port);
+  });
+} else {
+  const server = createServer();
+  const app = server.handler;
+  app.createServer = createServer;
+  app.defaultConfig = defaultConfig;
+  app.callClaude = callClaude;
+  app.extractJson = extractJson;
+  module.exports = app;
+}
+
+
+
 }
