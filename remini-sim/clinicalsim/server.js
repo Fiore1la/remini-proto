@@ -44,9 +44,9 @@ function defaultConfig() {
     feedbackModel: process.env.FEEDBACK_MODEL || 'claude-haiku-5-5',
     perMinute: intEnv('RATE_LIMIT_PER_MIN', 20),      // AI requests per IP per minute
     dailyCap: intEnv('DAILY_REQUEST_CAP', 500),        // AI requests per day, all users combined
-    trustProxy: process.env.TRUST_PROXY === '1',       // set behind a reverse proxy so client IPs are read from X-Forwarded-For
+    trustProxy: process.env.TRUST_PROXY === '1' || !!process.env.VERCEL,
     timeoutMs: intEnv('UPSTREAM_TIMEOUT_MS', 60000),
-    dataDir: process.env.DATA_DIR || path.join(__dirname, 'data'),   // usage.json, limits.json, secret.key: use a persistent disk
+    dataDir: process.env.DATA_DIR || (process.env.VERCEL ? '/tmp/clinicalsim-data' : path.join(__dirname, 'data')),
     adminToken: process.env.ADMIN_TOKEN || '',                      // >= 16 chars enables /admin/*
     publicDir: path.join(__dirname, 'public')
   };
@@ -337,8 +337,6 @@ function createServer(overrides) {
   return server;
 }
 
-module.exports = { createServer, defaultConfig, callClaude, extractJson };
-
 if (require.main === module) {
   const server = createServer();
   const cfg = server.config;
@@ -351,4 +349,12 @@ if (require.main === module) {
     console.log('Usage caps: ' + L.globalTokens + ' tokens / $' + L.globalCostUsd + ' global, ' + L.userTokens + ' tokens per user, data in ' + cfg.dataDir);
     if (!cfg.adminToken || cfg.adminToken.length < 16) console.warn('Admin API disabled (set ADMIN_TOKEN, 16+ chars, to enable). Limits can still be edited in ' + cfg.dataDir + '/limits.json.');
   });
+} else {
+  // Vercel invokes this file as an imported module and expects an http.Server or (req, res) handler
+  const server = createServer();
+  server.createServer = createServer;
+  server.defaultConfig = defaultConfig;
+  server.callClaude = callClaude;
+  server.extractJson = extractJson;
+  module.exports = server;
 }
